@@ -6,7 +6,7 @@ Aplicación web interactiva para registrar una ruta personal de aprendizaje a pa
 
 | Archivo | Descripción |
 | --- | --- |
-| `NEXT_2026_Retratos_Limpios.html` | Aplicación completa, con estructura, estilos, lógica JavaScript, catálogo de actividades e imágenes integrados. |
+| `index.html` | Aplicación completa, con estructura, estilos, lógica JavaScript, catálogo de actividades e imágenes integrados. |
 
 ## Funcionalidades
 
@@ -29,7 +29,7 @@ Para conservar una copia o mover el avance a otro equipo, usa el botón **Guarda
 
 No requiere instalación, servidor ni dependencias externas.
 
-1. Abre `NEXT_2026_Retratos_Limpios.html` en un navegador web moderno.
+1. Abre `index.html` en un navegador web moderno o visita la [versión publicada en GitHub Pages](https://br1anj3sus3b.github.io/Practicas_Integradora_Brian-230308/Practica07/).
 2. Actualiza los datos del estudiante y el compromiso desde los botones de la página.
 3. Agrega actividades y completa tus reflexiones.
 4. Exporta los datos o utiliza la opción de impresión cuando necesites una evidencia.
