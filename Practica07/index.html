@@ -242,7 +242,7 @@ dialog{border-radius:19px;box-shadow:0 25px 80px #101c3c55}dialog::backdrop{back
   </div>
   <nav class="ruler noprint" id="ruler" aria-label="Filtrar por día"></nav>
   <div class="board" id="board" aria-live="polite"></div>
-  <section class="gallery" id="photoGallery" aria-label="Galería de ponentes"></section>
+  <section class="gallery" id="photoGallery" aria-label="Galería de evidencias del Congreso NEXT 2026"></section>
   <p class="reset noprint"><button id="reset">Restaurar ejemplo</button></p>
 </main>
 
@@ -376,7 +376,27 @@ function render(){
 }
 
 function speakerPhoto(e){return PHOTOS[e.id]?`<button type="button" class="speaker-photo" data-photo="${e.id}" aria-label="Ampliar fotografía: ${esc(e.speaker)}"><img src="${PHOTOS[e.id]}" alt="Fotografía de ${esc(e.speaker)}" loading="lazy"><span class="photo-name"><small>${esc(e.kind)}</small>${esc(e.speaker)}</span></button>`:'';}
-function paintGallery(){document.querySelector('#photoGallery').innerHTML='<h2>Galería de ponentes</h2><p class="gallery-intro">21 actividades con retratos de ponentes. Las imágenes no constituyen registro de asistencia.</p>'+Object.keys(DAYS).map(d=>{let list=CATALOG.filter(e=>e.day==d&&PHOTOS[e.id]);return list.length?`<h3 class="gallery-day">${DAYS[d]}</h3><div class="photo-grid">${list.map(e=>`<article class="gallery-card">${speakerPhoto(e)}<h3>${esc(e.title)}</h3><p class="cmeta">${esc(e.place)}</p></article>`).join('')}</div>`:''}).join('');}
+const EVIDENCE=[
+  ['Screenshot 2026-11-23 090731.png','09:07','Inicio de la conferencia virtual'],
+  ['Screenshot 2026-11-23 112250.png','11:22','Constancia de participación'],
+  ['Screenshot 2026-11-23 112303.png','11:23','Constancia de participación'],
+  ['Screenshot 2026-11-23 123142.png','12:31','Constancia de participación'],
+  ['Screenshot 2026-11-23 140715.png','14:07','Evidencia de la sesión virtual'],
+  ['Screenshot 2026-11-23 140927.png','14:09','Evidencia de participación'],
+  ['Screenshot 2026-11-23 141010.png','14:10','Evidencia de la sesión'],
+  ['Screenshot 2026-11-23 145627.png','14:56','Evidencia de la conferencia'],
+  ['Screenshot 2026-11-23 145637.png','14:56','Evidencia de la conferencia'],
+  ['Screenshot 2026-11-23 154933.png','15:49','Evidencia de la sesión virtual'],
+  ['Screenshot 2026-11-23 165757.png','16:57','Evidencia de la conferencia'],
+  ['Screenshot 2026-11-23 174505.png','17:45','Evidencia de cierre de sesión']
+];
+function paintGallery(){
+  const items=EVIDENCE.map(([file,time,label],index)=>{
+    const src=`imagenes/${encodeURIComponent(file)}`;
+    return `<article class="gallery-card"><button type="button" class="speaker-photo" data-evidence="${src}" data-evidence-title="Evidencia ${index+1}" data-evidence-caption="${esc(label)} · ${time} h" aria-label="Ampliar evidencia ${index+1}"><img src="${src}" alt="Evidencia ${index+1}: ${esc(label)}" loading="lazy"><span class="photo-name"><small>23 de noviembre de 2026</small>${esc(label)} · ${time} h</span></button><h3>Evidencia ${index+1}</h3><p class="cmeta">Congreso Internacional NEXT UTXJ</p></article>`;
+  }).join('');
+  document.querySelector('#photoGallery').innerHTML=`<h2>Galería de evidencias</h2><p class="gallery-intro">Capturas de participación del Congreso Internacional NEXT UTXJ, 23 de noviembre de 2026. Selecciona una imagen para verla a mayor tamaño.</p><div class="photo-grid">${items}</div>`;
+}
 function card(x){
   const e=x.ev,id=e.id,k=kindClass(e.kind),open=openSet.has(id)?'open':'';
   return `<article class="card k-${k}">
@@ -503,6 +523,7 @@ render();
 paintGallery();
 const photoModal=document.querySelector('#photoModal');
 document.addEventListener('click',event=>{const b=event.target.closest('[data-photo]');if(!b)return;const e=getEvent(b.dataset.photo);if(!e)return;document.querySelector('#photoTitle').textContent=e.title;document.querySelector('#photoSpeaker').textContent=e.speaker;const img=document.querySelector('#photoLarge');img.src=PHOTOS[e.id];img.alt=e.speaker;const source=document.querySelector('#photoSources');source.replaceChildren();const add=(label,url)=>{const btn=document.createElement('button');btn.type='button';btn.className='ghost';btn.textContent=label;btn.onclick=()=>{img.src=url};source.append(btn)};photoModal.showModal()});
+document.addEventListener('click',event=>{const b=event.target.closest('[data-evidence]');if(!b)return;document.querySelector('#photoTitle').textContent=b.dataset.evidenceTitle;document.querySelector('#photoSpeaker').textContent=b.dataset.evidenceCaption;const img=document.querySelector('#photoLarge');img.src=b.dataset.evidence;img.alt=b.querySelector('img').alt;document.querySelector('#photoSources').replaceChildren();photoModal.showModal()});
 document.querySelector('#photoClose').onclick=()=>photoModal.close();
 
 </script>
