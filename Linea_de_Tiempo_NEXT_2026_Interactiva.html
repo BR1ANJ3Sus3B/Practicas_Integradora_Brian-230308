@@ -66,10 +66,38 @@ body{background:linear-gradient(135deg,#050b18 0%,#071c2e 38%,#10102d 72%,#210d2
 .sponsors{background:linear-gradient(120deg,#15152ff2,#092f3af2)}
 .footer{background:linear-gradient(90deg,#120d27,#062b38,#1b0e2c)}
 </style>
-<style>.status-alert{color:#9b2e4e;background:#f8edf1}.status-alert:before{content:'!';background:#efd0da}</style>
+<style>
+.status-alert{color:#9b2e4e;background:#f8edf1}.status-alert:before{content:'!';background:#efd0da}
+
+/* Línea del tiempo alternada: conserva la identidad NEXT y hace visible el recorrido cronológico. */
+@media (min-width:761px){
+  .timeline{padding-left:0}.timeline:before{display:none}
+  .day{position:relative;margin:24px 0 50px}
+  .dayhead{justify-content:center;margin:0 0 25px;text-align:center}
+  .dayhead:before{display:none}
+  .dayhead h2{display:inline-flex;align-items:center;gap:10px;padding:10px 17px;border:1px solid #bce6db;border-radius:999px;background:#effaf6;box-shadow:0 6px 18px #12383b0d}
+  .dayhead h2:before{content:'✦';color:var(--teal);font-size:13px}
+  .dayhead span{position:absolute;top:47px}
+  .cards{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr);gap:16px 0;padding-top:20px}
+  .cards:before{content:'';position:absolute;left:50%;top:0;bottom:0;width:3px;transform:translateX(-50%);border-radius:99px;background:linear-gradient(#20a88c,#b9ddd3 85%,#e9f2f0)}
+  .card{width:calc(100% - 25px);overflow:visible}
+  .card:nth-child(odd){grid-column:1;justify-self:end}
+  .card:nth-child(even){grid-column:3;justify-self:start}
+  .card:before{left:auto;right:-38px;top:50%;width:14px;height:14px;transform:translateY(-50%);border-color:var(--teal);box-shadow:0 0 0 5px #e4f3ee}
+  .card:nth-child(even):before{right:auto;left:-38px}
+  .card:nth-child(odd):after,.card:nth-child(even):after{content:'';position:absolute;top:50%;width:25px;height:2px;background:#b9ddd3;transform:translateY(-50%)}
+  .card:nth-child(odd):after{right:-25px}.card:nth-child(even):after{left:-25px}
+  .cardmain{grid-template-columns:70px minmax(0,1fr);gap:14px;padding:16px}
+  .cardmeta{grid-column:2;grid-row:2;align-items:flex-start;flex-direction:row;flex-wrap:wrap;gap:8px}
+  .eventdate{text-align:left}.avatar{width:64px;height:64px}.title{font-size:14px}
+}
+@media (max-width:760px){
+  .dayhead{padding-left:3px}.cards{gap:14px}.card{border-left:3px solid #bce6db}
+}
+</style>
 </head>
 <body>
-<nav class="navbar" aria-label="Identidad del evento"><div class="navinner"><div class="identity-logos"><img class="event-logo" src="imagenes/logo_congreso.png" alt="2.º Congreso NEXT"><img src="imagenes/logo_utxj.png" alt="Universidad Tecnológica de Xicotepec de Juárez"><img src="imagenes/logo_tigrillos.png" alt="Tigrillos UTXJ"></div><span class="institution-note">Xicotepec, Puebla · 2026</span></div></nav><header class="hero"><canvas id="bubbles" aria-hidden="true"></canvas><div class="eyebrow">✦ Programa de actividades</div><h1>Ideas que mueven<br>el futuro.</h1><p>Recorre las conferencias magistrales y talleres de NEXT 2026. Explora cada actividad, conoce a sus ponentes y filtra el programa por día.</p><div class="student-tag" data-reveal data-drift><span class="student-icon">LD</span><div><strong>Brian Jesus Mendoza Marquez </strong><small>230308<i>·</i> IDGS <i>·</i> Integradora</small></div></div><div class="chips"><span>◷ 23—27 noviembre 2026</span><span>◎ Tecnología · IA · Innovación</span><span id="attendedChip">✓ Actividades asistidas</span></div></header>
+<nav class="navbar" aria-label="Identidad del evento"><div class="navinner"><div class="identity-logos"><img class="event-logo" src="imagenes/logo_congreso.png" alt="2.º Congreso NEXT"><img src="imagenes/logo_utxj.png" alt="Universidad Tecnológica de Xicotepec de Juárez"><img src="imagenes/logo_tigrillos.png" alt="Tigrillos UTXJ"></div><span class="institution-note">Xicotepec, Puebla · 2026</span></div></nav><header class="hero"><canvas id="bubbles" aria-hidden="true"></canvas><div class="eyebrow">✦ Programa de actividades</div><h1>Ideas que mueven<br>el futuro.</h1><p>Recorre las conferencias magistrales y talleres de NEXT 2026. Explora cada actividad, conoce a sus ponentes y filtra el programa por día.</p><div class="student-tag" data-reveal data-drift><span class="student-icon">BJ</span><div><strong>Brian Jesus Mendoza Marquez </strong><small>230308<i>·</i> IDGS <i>·</i> Integradora</small></div></div><div class="chips"><span>◷ 23—27 noviembre 2026</span><span>◎ Tecnología · IA · Innovación</span><span id="attendedChip">✓ Actividades asistidas</span></div></header>
 <main class="wrap"><section class="toolbar" data-reveal data-drift><label class="search"><input id="search" type="search" placeholder="Buscar tema o ponente…" aria-label="Buscar en las actividades"></label><div class="filters" id="filters"></div></section><div class="summary" data-reveal data-drift><span id="count"></span><strong>Programa NEXT 2026</strong></div><section class="timeline" id="timeline" aria-live="polite"></section><section class="sponsors" data-reveal data-drift aria-labelledby="sponsorsTitle"><h2 id="sponsorsTitle">Patrocinado por:</h2><div class="sponsor-logos"><img src="imagenes/Patrocinador_Lider.jpg" alt="Líder"><img src="imagenes/Patrocinador_Terraza.png" alt="La Terraza Restaurante y Cafetería"><img src="imagenes/Patrocinador_Hugar.png" alt="Hugar Autovservicio"><img src="imagenes/Patrocinador_Europeo.png" alt="Patrocinador Europeo"><img src="imagenes/Patrocinador_Restaurante.png" alt="Patrocinador Restaurante"><img src="imagenes/Patrocinador_Omanantial.png" alt="Omanantial"></div></section><footer class="footer" data-reveal data-drift><div class="footer-logos"><img src="imagenes/logo_1-t_footer.png" alt="Secretaría de Educación"><img src="imagenes/logo_2_footer.png" alt="Gobierno de Puebla"><img src="imagenes/logo_3-DU-JCJG_footer.png" alt="Educación Puebla"><img src="imagenes/logo_4_footer.png" alt="Universidades Tecnológicas y Politécnicas"><img src="imagenes/logo_5_footer.png" alt="UTXJ"></div><small>2.º Congreso Internacional NEXT · UTXJ · Xicotepec, Puebla · 2026</small></footer></main><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true"><article class="dialog"><button class="dialog-close" id="closeModal" aria-label="Cerrar detalles">×</button><header class="dialog-cover"><img class="dialog-photo" id="dialogPhoto" alt=""><div><span class="kind" id="dialogKind"></span><h2 id="modalTitle"></h2><p class="speakername" id="modalSpeaker"></p></div></header><div class="dialog-body"><div class="dialog-info"><span id="modalDate"></span><span id="modalPlace"></span><span id="modalStatus">✓ Asistido</span></div><div class="conclusion-label">Conclusiones personales · Reflexión personal</div><p class="conclusion-text" id="modalConclusion"></p><p class="speaker-context" id="modalBio"></p></div></article></div>
 <script>
 const events=[
