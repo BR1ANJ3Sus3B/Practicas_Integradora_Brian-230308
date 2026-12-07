@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guía interactiva para publicar aplicaciones en Google Play y App Store.">
+  <title>Publica tu app | Play Store y App Store</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="aurora aurora-one"></div><div class="aurora aurora-two"></div>
+  <header class="hero" id="inicio">
+    <p class="eyebrow">RUTA DE PUBLICACIÓN · 2026</p>
+    <h1>¿CÓMO SUBIR TU APLICACIÓN A <span>PLAY STORE</span> Y <span>APP STORE</span>?</h1>
+    <p class="lead">Guía interactiva para publicar tu aplicación móvil</p>
+    <div class="platform-picker" aria-label="Elige una plataforma">
+      <button class="platform-card android-card" data-platform="android">
+        <span class="store-icon play-icon" aria-hidden="true"></span>
+        <span><strong>Google Play Store</strong><small>Distribuye tu app para Android</small></span>
+        <b>Explorar Android <i>→</i></b>
+      </button>
+      <button class="platform-card ios-card" data-platform="ios">
+        <span class="store-icon apple-icon" aria-hidden="true">●</span>
+        <span><strong>Apple App Store</strong><small>Publica para iPhone y iPad</small></span>
+        <b>Explorar iOS <i>→</i></b>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="guide hidden" id="guide" aria-live="polite">
+      <div class="guide-heading">
+        <button class="back" id="backHome">← Plataformas</button>
+        <div><p class="eyebrow" id="guideKicker">PUBLICACIÓN</p><h2 id="guideTitle"></h2></div>
+        <button class="switch" id="switchPlatform">Cambiar a iOS</button>
+      </div>
+      <div class="progress-panel">
+        <div><span id="progressText">0 de 6 pasos completados</span><strong id="progressPercent">0%</strong></div>
+        <div class="progress-track"><i id="progressBar"></i></div>
+        <p id="progressMessage">Tu lanzamiento comienza aquí. ¡Vamos paso a paso!</p>
+      </div>
+      <div class="steps" id="steps"></div>
+    </section>
+
+    <section class="section comparison" id="comparacion">
+      <p class="eyebrow">DECIDE CON INFORMACIÓN</p><h2>Google Play vs. App Store</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Aspecto</th><th><span class="dot android"></span> Google Play</th><th><span class="dot ios"></span> App Store</th></tr></thead>
+        <tbody>
+          <tr><td>Archivo de entrega</td><td>Android App Bundle (.aab)</td><td>Archivo de Xcode / .ipa</td></tr>
+          <tr><td>Cuenta de desarrollador</td><td>Pago único de registro</td><td>Membresía anual de Apple Developer</td></tr>
+          <tr><td>Revisión</td><td>Automática y manual según el caso</td><td>App Review de Apple</td></tr>
+          <tr><td>Panel de gestión</td><td>Google Play Console</td><td>App Store Connect</td></tr>
+          <tr><td>Pruebas previas</td><td>Canales interno, cerrado y abierto</td><td>TestFlight</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="section tips" id="consejos">
+      <p class="eyebrow">ANTES DE ENVIAR</p><h2>Consejos para evitar rechazos</h2>
+      <div class="tip-grid">
+        <article><span>⌁</span><h3>Privacidad transparente</h3><p>Declara con precisión los datos que recopila tu app y vincula una política de privacidad accesible.</p></article>
+        <article><span>✓</span><h3>Prueba en dispositivos reales</h3><p>Valida flujos, permisos, compras y pantallas pequeñas antes de crear tu versión de lanzamiento.</p></article>
+        <article><span>✦</span><h3>Ficha honesta y completa</h3><p>Usa capturas actuales, descripciones claras y una clasificación de contenido correcta.</p></article>
+      </div>
+    </section>
+
+    <section class="section quiz" id="cuestionario">
+      <p class="eyebrow">COMPRUEBA LO APRENDIDO</p><h2>Mini cuestionario</h2>
+      <p class="quiz-intro">Cinco preguntas para preparar un lanzamiento con confianza.</p>
+      <form id="quizForm"></form>
+      <div class="quiz-actions"><button class="primary" id="submitQuiz" type="button">Ver resultados</button><button class="secondary hidden" id="retryQuiz" type="button">Intentar de nuevo</button></div>
+      <div class="quiz-result hidden" id="quizResult"></div>
+    </section>
+
+    <section class="section resources" id="recursos">
+      <p class="eyebrow">FUENTES OFICIALES</p><h2>Continúa en los portales oficiales</h2>
+      <div class="resource-grid">
+        <a href="https://play.google.com/console/" target="_blank" rel="noopener">Google Play Console <b>↗</b></a>
+        <a href="https://support.google.com/googleplay/android-developer/" target="_blank" rel="noopener">Documentación Google <b>↗</b></a>
+        <a href="https://developer.apple.com/programs/" target="_blank" rel="noopener">Apple Developer Program <b>↗</b></a>
+        <a href="https://appstoreconnect.apple.com/" target="_blank" rel="noopener">App Store Connect <b>↗</b></a>
+        <a href="https://developer.apple.com/app-store/review/guidelines/" target="_blank" rel="noopener">Guías de revisión de Apple <b>↗</b></a>
+      </div>
+    </section>
+  </main>
+  <footer>Hecho para convertir una idea en una app publicada <span>✦</span></footer>
+  <script src="js/app.js"></script>
+</body>
+</html>
