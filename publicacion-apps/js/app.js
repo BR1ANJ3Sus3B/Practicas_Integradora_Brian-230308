@@ -16,13 +16,6 @@ const data = {
     ['Publicar la aplicación','Decide el momento de lanzamiento.','Cuando Apple apruebe, publica manualmente, automáticamente o en una fecha concreta. Observa ventas, analíticas y comentarios.',['Elegir modalidad de lanzamiento','Publicar tras la aprobación','Dar seguimiento a analíticas y reseñas']]
   ]}
 };
-const quiz = [
- ['¿Qué formato se usa para publicar apps Android nuevas en Google Play?',['.apk','.aab','.zip'],1,'El Android App Bundle (.aab) permite a Google optimizar los APK para cada dispositivo.'],
- ['¿Qué portal se usa para administrar una app iOS?',['App Store Connect','Play Console','TestFlight Web'],0,'App Store Connect es el portal comercial y de distribución de Apple.'],
- ['¿Qué información es esencial antes de enviar a revisión?',['Política de privacidad y declaración de datos','Solo el logotipo','Una cuenta de redes sociales'],0,'Las tiendas exigen información transparente sobre privacidad y uso de datos.'],
- ['¿Qué herramienta se usa normalmente para archivar una app iOS?',['Android Studio','Xcode','Figma'],1,'Xcode crea, archiva y valida las compilaciones de iOS.'],
- ['¿Qué conviene hacer antes del lanzamiento público?',['Probar en dispositivos reales','Cambiar el paquete después de enviar','Omitir las capturas'],0,'Las pruebas reales detectan fallos de interfaz, permisos y rendimiento.']
-];
 const $ = s => document.querySelector(s);
 let current = localStorage.getItem('appsPlatform') || 'android';
 function key(){return 'appsProgress_' + current}
@@ -35,7 +28,4 @@ document.querySelectorAll('.platform-card').forEach(b=>b.addEventListener('click
 $('#backHome').addEventListener('click',()=>{$('#guide').classList.add('hidden');$('#inicio').scrollIntoView({behavior:'smooth'})});
 $('#switchPlatform').addEventListener('click',()=>choose(current==='android'?'ios':'android'));
 $('#steps').addEventListener('click',e=>{const step=e.target.closest('.step');if(!step)return;if(e.target.matches('input')){const p=getProgress();p[+step.dataset.step]=e.target.checked;saveProgress(p);renderGuide();return}if(e.target.closest('.step-head')){step.classList.toggle('open');step.querySelector('.step-head').setAttribute('aria-expanded',step.classList.contains('open'))}});
-function renderQuiz(){ $('#quizForm').innerHTML=quiz.map((q,i)=>`<fieldset class="question"><legend>${i+1}. ${q[0]}</legend>${q[1].map((o,j)=>`<label class="option"><input required type="radio" name="q${i}" value="${j}"> ${o}</label>`).join('')}<div class="answer-note hidden"></div></fieldset>`).join('');$('#quizResult').classList.add('hidden');$('#submitQuiz').classList.remove('hidden');$('#retryQuiz').classList.add('hidden'); }
-$('#submitQuiz').addEventListener('click',()=>{let score=0, answered=true;quiz.forEach((q,i)=>{const selection=$(`input[name="q${i}"]:checked`),note=document.querySelectorAll('.answer-note')[i];if(!selection)answered=false;else {const ok=+selection.value===q[2];if(ok)score++;note.textContent=(ok?'✓ Correcto. ':'• ')+q[3];note.classList.remove('hidden')}});if(!answered){$('#quizResult').textContent='Responde las cinco preguntas antes de ver el resultado.';$('#quizResult').classList.remove('hidden');return}$('#quizResult').innerHTML=`<strong>Resultado: ${score}/5</strong><br>${score===5?'¡Dominio total! Ya conoces los puntos clave.':score>=3?'Buen trabajo. Revisa las explicaciones para afianzar el proceso.':'Sigue explorando las guías y vuelve a intentarlo.'}`;$('#quizResult').classList.remove('hidden');$('#submitQuiz').classList.add('hidden');$('#retryQuiz').classList.remove('hidden')});
-$('#retryQuiz').addEventListener('click',renderQuiz);renderQuiz();
 if(localStorage.getItem('appsPlatform')) choose(current);
